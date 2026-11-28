@@ -94,12 +94,17 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
   .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
-  .gallery { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  @media (max-width: 760px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+  .gallery { display: grid; gap: 22px; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; }
+  .gallery figure { grid-column: span 3; }
+  .gallery figure.third { grid-column: span 2; }
+  @media (max-width: 760px) {
+    .gallery { grid-template-columns: minmax(0, 1fr); }
+    .gallery figure, .gallery figure.third { grid-column: 1 / -1; }
+  }
   figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   figure img { width: 100%; background: #fff; }
   figcaption { padding: 10px 14px; font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); }
-  figure.wide { grid-column: 1 / -1; }
+  .gallery figure.wide { grid-column: 1 / -1; }
 
   ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
   ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 58px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
@@ -148,7 +153,7 @@
         <span class="meta">Version 1.0.0 · Windows 10/11, 64-bit · 65 MB · <a href="https://github.com/AbhinavArya1990/orientex/releases">all releases</a></span>
       </div>
       <div><span class="badge">Free for non-commercial academic and research use</span></div>
-      <div class="shot"><img src="assets/app-ipf-map.jpg" alt="OrienteX main window showing an IPF-Z orientation map with project tree and colour legend" width="1600" height="938"></div>
+      <div class="shot"><img src="assets/app-ipf-map.jpg" alt="OrienteX main window showing an IPF-Z orientation map of a two-phase scan with grain boundaries, project tree and colour legend" width="1600" height="938"></div>
     </div>
   </div>
 
@@ -172,12 +177,13 @@
   <section id="gallery">
     <div class="wrap">
       <h2>Screenshots</h2>
-      <p class="sub">Example results from a nickel–cobalt scan.</p>
+      <p class="sub">Example results from a two-phase scan (FCC + BCC, 834 × 835 points at 0.06 µm), after cleanup in OrienteX.</p>
       <div class="gallery">
-        <figure class="wide"><img src="assets/pole-figures.jpg" alt="{100}, {110} and {111} pole figures in multiples of random distribution" width="1400" height="460" loading="lazy"><figcaption>Pole figures with contours on a shared MRD scale</figcaption></figure>
-        <figure><img src="assets/odf-sections.jpg" alt="ODF sections at phi2 = 0, 45 and 65 degrees" width="1083" height="866" loading="lazy"><figcaption>ODF sections (Bunge Euler space)</figcaption></figure>
-        <figure><img src="assets/kam-distribution.jpg" alt="KAM distribution chart with mean, median and range" width="1100" height="1002" loading="lazy"><figcaption>KAM distribution with mean and median</figcaption></figure>
-        <figure class="wide"><img src="assets/app-kam-map.jpg" alt="OrienteX main window showing a kernel average misorientation map" width="1600" height="938" loading="lazy"><figcaption>Kernel average misorientation (KAM) map</figcaption></figure>
+        <figure class="wide"><img src="assets/pole-figures.jpg" alt="{100}, {110} and {111} pole figures of the FCC phase in multiples of random distribution" width="1400" height="455" loading="lazy"><figcaption>Pole figures of the FCC phase, with contours on a shared MRD scale</figcaption></figure>
+        <figure class="wide"><img src="assets/odf-sections.jpg" alt="ODF sections of the FCC phase at phi2 = 0, 45 and 65 degrees" width="1333" height="462" loading="lazy"><figcaption>ODF sections of the FCC phase (Bunge Euler angles)</figcaption></figure>
+        <figure class="third"><img src="assets/phase-map.jpg" alt="Phase map: FCC phase in red, BCC phase in green, with grain boundaries" width="900" height="901" loading="lazy"><figcaption>Phase map: FCC (red) and BCC (green)</figcaption></figure>
+        <figure class="third"><img src="assets/kam-map.jpg" alt="Kernel average misorientation map with grain boundaries" width="900" height="901" loading="lazy"><figcaption>Kernel average misorientation (KAM) map</figcaption></figure>
+        <figure class="third"><img src="assets/kam-distribution.jpg" alt="KAM distribution chart with mean 0.391 degrees and median 0.339 degrees" width="900" height="820" loading="lazy"><figcaption>KAM distribution with mean and median</figcaption></figure>
       </div>
     </div>
   </section>
