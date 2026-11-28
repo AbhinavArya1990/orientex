@@ -1,0 +1,182 @@
+OrienteX End-User License Agreement (EULA)
+Version 1.1 — free for non-commercial academic and research use
+==========================================================================
+
+Copyright (c) 2026 Abhinav Arya,
+Visvesvaraya National Institute of Technology (VNIT), Nagpur, India.
+All rights reserved.
+
+This Agreement is between you and the copyright holder named above (the
+"Licensor"). It covers the OrienteX software, its installer and its
+documentation (together, the "Software"). By installing or using the
+Software you accept this Agreement. If you do not accept it, do not install
+or use the Software.
+
+1. Definitions
+--------------
+"Non-commercial academic and research use" means use for teaching,
+learning, study, or scientific research whose results are not sold or used
+to provide paid services, by:
+  (a) an individual, such as a student, researcher, or faculty member; or
+  (b) a university, college, school, government research laboratory, or
+      other non-profit research or educational institution ("Academic
+      Institution"), including on shared laboratory and teaching computers.
+
+Research funded by grants, including grants from industry, counts as
+non-commercial academic and research use as long as it is carried out at
+an Academic Institution and the Software itself is not provided as a paid
+service.
+
+"Commercial use" means any other use, including use by or for a for-profit
+company, industrial research and development, production or quality
+control, paid testing, analysis or consultancy services, and selling or
+bundling the Software or access to it.
+
+2. Free licence for non-commercial academic and research use
+------------------------------------------------------------
+The Licensor grants you a free, worldwide, non-exclusive, non-transferable
+licence to install and use the Software, on as many computers as you need,
+for non-commercial academic and research use.
+
+This licence is free of charge and will remain free for this version of the
+Software. It ends only as described in Section 10.
+
+You may also make copies of the unmodified installer and give them to
+others for their non-commercial academic and research use (for example, to
+students or colleagues, or on an institute's internal software share),
+provided this Agreement and the third-party notices are included and no fee
+is charged. The official download source is the preferred way to obtain
+the Software.
+
+3. Restrictions
+---------------
+Except as allowed by Section 2, or with the Licensor's prior written
+permission, you may not:
+
+  (a) use the Software for commercial use;
+  (b) sell, rent, lease, sublicense, or charge any fee for the Software or
+      for access to it, or offer it as a hosted or online service;
+  (c) modify, reverse engineer, decompile, or disassemble the Software,
+      except to the extent applicable law expressly permits this, or as
+      allowed by the GNU Lesser General Public License v3 (LGPLv3) for
+      replacing the bundled LGPL libraries and debugging such changes
+      (see Section 8);
+  (d) distribute modified versions of the Software, or distribute it under
+      another name; or
+  (e) remove or alter copyright, licence, or attribution notices.
+
+These restrictions do not limit your right to write your own analysis
+software, including software with similar functions, provided you do not
+copy the Software's code.
+
+4. Commercial licences
+----------------------
+Commercial use requires a separate written licence from the Licensor.
+Contact the Licensor (Section 12) for commercial licensing.
+
+5. Your data and your results
+-----------------------------
+You keep all rights to the data you analyse with the Software and to the
+results you produce, including maps, figures, charts, tables, and exported
+files. You may use and publish these results freely, in papers, theses,
+reports, presentations, and elsewhere.
+
+The Software does not upload your EBSD data or results anywhere.
+
+6. Citation
+-----------
+If you publish work that uses results obtained with the Software, please
+cite it. The recommended citation is given in the CITATION.cff file and in
+the Software's Help → About dialog. Citation is requested, not a condition
+of this licence.
+
+7. Registration and privacy
+---------------------------
+You may use the Software without registering for a trial period of 14 days
+from its first launch. To continue using it after the trial, you must
+register once. Registration is free and needs an internet connection at
+the time of registering; after that the Software works offline.
+
+When you register, the Software sends the following to the Licensor: your
+name, email address, institution, the Software version, the operating
+system name and version, the time of registration, and a random
+installation identifier created by the Software (it is not derived from
+your computer's hardware). The Software does not collect your computer's
+name or any analysis data.
+
+  Purpose: to count installations and understand the user community, to
+  provide user support, and to send occasional important notices about
+  the Software (such as bug fixes). Registration details are not used for
+  advertising.
+
+  Storage: registrations are stored in Google Firebase (Cloud Firestore),
+  with Google acting as the Licensor's service provider. Your details are
+  not sold, and are not shared with anyone else except where required by
+  law.
+
+  Retention: registration records are kept for as long as the Software is
+  supported, and no longer than five years after your registration, after
+  which they are deleted.
+
+  Your rights: you may ask to see, correct, or delete your registration
+  record, or withdraw your consent, at any time by emailing the contact in
+  Section 12. Deleting your record does not stop an already registered copy
+  of the Software from working.
+
+  Consent: by clicking "Register" you consent to this processing.
+
+8. Third-party open-source components
+-------------------------------------
+The Software includes unmodified third-party open-source components, such
+as Python (PSF License); Qt and Qt for Python / PySide6 (GNU LGPLv3);
+NumPy, SciPy, h5py and HDF5, Matplotlib, and Pillow (BSD, MIT and similar
+permissive licences). Each component is licensed to you under its own
+licence, not under this Agreement, and nothing in this Agreement limits
+your rights under those licences.
+
+In particular, the Qt and PySide6 libraries are separate, replaceable files
+in the installation folder, and you may replace them with modified versions
+as permitted by the LGPLv3. Full licence texts and source code information
+are in the THIRD_PARTY_LICENSES.txt file supplied with the Software.
+
+9. Scientific results, warranty, and liability
+----------------------------------------------
+The Software is a research tool. Its results depend on the input data and
+on the settings chosen, and should be checked and interpreted by a
+qualified user. The Software is not intended for safety-critical decisions,
+product certification, or regulatory compliance.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, AND NON-INFRINGEMENT.
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR AND VNIT SHALL NOT BE
+LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT,
+OR OTHERWISE, ARISING FROM THE SOFTWARE OR ITS USE, INCLUDING LOSS OF DATA,
+INCORRECT RESULTS, OR LOSS OF TIME. To the extent the law allows, the
+Licensor's total liability shall not exceed the amount you paid for the
+Software.
+
+The Licensor has no obligation to provide support, updates, or bug fixes,
+but may do so.
+
+10. Termination
+---------------
+This licence ends automatically if you materially breach this Agreement and
+do not remedy the breach within 30 days of being notified. After it ends
+you must stop using the Software. Sections 5, 9 and 11 continue to apply.
+
+11. Governing law and jurisdiction
+----------------------------------
+This Agreement is governed by the laws of India. Disputes arising from it
+are subject to the exclusive jurisdiction of the competent courts in
+Nagpur, Maharashtra, India.
+
+12. Contact
+-----------
+For commercial licensing, questions about this Agreement, or privacy
+requests:
+
+Prof. Abhinav Arya
+Visvesvaraya National Institute of Technology (VNIT), Nagpur, India
+Email: abhinav.arya74@gmail.com

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrienteX – EBSD analysis software</title>
+<meta name="description" content="OrienteX is free Windows software for EBSD orientation and microstructure analysis: IPF, KAM, GOS and GND maps, pole figures, ODFs, grain statistics and data cleanup. Free for non-commercial academic and research use.">
+<meta property="og:title" content="OrienteX – EBSD analysis software">
+<meta property="og:description" content="Free for non-commercial academic and research use. IPF, KAM, GOS and GND maps, pole figures, ODFs, grain statistics and cleanup.">
+<meta property="og:image" content="assets/app-ipf-map.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f5f7fb;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --line: #e2e8f0;
+    --accent: #e8590c;
+    --accent-ink: #ffffff;
+    --accent-2: #1d4ed8;
+    --card: #ffffff;
+    --code: #f1f5f9;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #11182c;
+      --ink: #e5e9f2;
+      --ink-soft: #a3adc2;
+      --line: #23304d;
+      --accent: #ff7a2f;
+      --accent-ink: #0b1020;
+      --accent-2: #7aa2ff;
+      --card: #131c33;
+      --code: #1a2540;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent-2); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* header */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 6px; }
+  nav a { color: var(--ink-soft); text-decoration: none; margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  @media (max-width: 640px) { nav a.opt { display: none; } }
+
+  /* hero */
+  .hero { padding: 56px 0 32px; text-align: center; }
+  .hero .logo { width: min(460px, 90%); margin: 0 auto 28px; border-radius: 14px; box-shadow: var(--shadow); }
+  .hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .hero p.lead { font-size: 18px; color: var(--ink-soft); max-width: 680px; margin: 0 auto 28px; }
+  .cta { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 700; font-size: 18px; text-decoration: none;
+    padding: 14px 28px; border-radius: 12px; box-shadow: var(--shadow);
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { color: var(--ink-soft); font-size: 14px; }
+  .badge {
+    display: inline-block; margin-top: 18px; padding: 6px 14px; border-radius: 999px;
+    background: var(--bg-soft); border: 1px solid var(--line); font-size: 14px; color: var(--ink);
+  }
+  .shot { margin: 40px auto 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+
+  /* sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section.soft { background: var(--bg-soft); }
+  h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .sub { color: var(--ink-soft); margin: 0 0 28px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .gallery { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  figure img { width: 100%; background: #fff; }
+  figcaption { padding: 10px 14px; font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); }
+  figure.wide { grid-column: 1 / -1; }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 58px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 16px; top: 13px;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  }
+  .note { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent-2); font-size: 15px; }
+
+  pre.hash { white-space: pre-wrap; word-break: break-all; background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13px; margin: 8px 0 0; }
+
+  table.req { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table.req td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.req td:first-child { color: var(--ink-soft); width: 38%; padding-right: 12px; }
+
+  footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/favicon.png" alt="">OrienteX</a>
+    <nav>
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#gallery">Screenshots</a>
+      <a href="#start">Get started</a>
+      <a href="#license">Licence</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="assets/logo.jpg" alt="OrienteX logo" width="1176" height="486">
+      <h1>EBSD orientation and microstructure analysis</h1>
+      <p class="lead">Load EBSD scans, clean them up, and produce maps, pole figures, ODFs and grain statistics ready for papers and theses.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/AbhinavArya1990/orientex/releases/download/v1.0.0/OrienteX-Setup-1.0.0.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Download for Windows
+        </a>
+        <span class="meta">Version 1.0.0 · Windows 10/11, 64-bit · 65 MB · <a href="https://github.com/AbhinavArya1990/orientex/releases">all releases</a></span>
+      </div>
+      <div><span class="badge">Free for non-commercial academic and research use</span></div>
+      <div class="shot"><img src="assets/app-ipf-map.jpg" alt="OrienteX main window showing an IPF-Z orientation map with project tree and colour legend" width="1600" height="938"></div>
+    </div>
+  </div>
+
+  <section id="features" class="soft">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p class="sub">Everything for a typical EBSD study in one desktop application.</p>
+      <div class="grid">
+        <div class="card"><h3>Common scan formats</h3><p>Opens EDAX/TSL .ang and .osc, Oxford .ctf and .h5oina, and .h5 files, on square and hexagonal grids.</p></div>
+        <div class="card"><h3>Orientation maps</h3><p>IPF-X/Y/Z, phase and IQ maps with grain, low-angle and CSL boundary overlays and scale bars.</p></div>
+        <div class="card"><h3>Local misorientation</h3><p>KAM, GOS, GND density, CMI and local CMI maps, with distribution charts and mean values.</p></div>
+        <div class="card"><h3>Texture</h3><p>Pole figures, inverse pole figures and ODF sections with contours, ready to save at 600 dpi or as PDF/SVG.</p></div>
+        <div class="card"><h3>Grain statistics</h3><p>Grain size (equivalent circle, linear intercept), misorientation, GBCD, Schmid and Taylor factors, per phase.</p></div>
+        <div class="card"><h3>Data cleanup</h3><p>Quality thresholds, spike removal, neighbour orientation correlation, grain dilation and edge-preserving smoothing, with undo.</p></div>
+        <div class="card"><h3>Cubic and hexagonal phases</h3><p>Crystal symmetry is read from the file for each phase, so multiphase scans such as α+β titanium are handled correctly.</p></div>
+        <div class="card"><h3>Projects and export</h3><p>Save projects with all computed results, export charts as text, and export cleaned data back to .ang.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">Example results from a nickel–cobalt scan.</p>
+      <div class="gallery">
+        <figure class="wide"><img src="assets/pole-figures.jpg" alt="{100}, {110} and {111} pole figures in multiples of random distribution" width="1400" height="460" loading="lazy"><figcaption>Pole figures with contours on a shared MRD scale</figcaption></figure>
+        <figure><img src="assets/odf-sections.jpg" alt="ODF sections at phi2 = 0, 45 and 65 degrees" width="1083" height="866" loading="lazy"><figcaption>ODF sections (Bunge Euler space)</figcaption></figure>
+        <figure><img src="assets/kam-distribution.jpg" alt="KAM distribution chart with mean, median and range" width="1100" height="1002" loading="lazy"><figcaption>KAM distribution with mean and median</figcaption></figure>
+        <figure class="wide"><img src="assets/app-kam-map.jpg" alt="OrienteX main window showing a kernel average misorientation map" width="1600" height="938" loading="lazy"><figcaption>Kernel average misorientation (KAM) map</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="soft">
+    <div class="wrap">
+      <h2>Get started</h2>
+      <p class="sub">Installation takes about a minute and needs no administrator rights.</p>
+      <ol class="steps">
+        <li><strong>Download</strong> the installer and run it. Windows may show “Windows protected your PC” because the installer is new and not yet signed: click <em>More info</em>, then <em>Run anyway</em>.</li>
+        <li><strong>Use OrienteX free for 14 days</strong> without registering.</li>
+        <li><strong>Register once</strong> (free) to keep using it: name, email and institution. This needs an internet connection only at the moment of registering; afterwards OrienteX works offline.</li>
+        <li><strong>Open a scan</strong> with <em>File → Open</em>, then choose maps from the toolbar and charts from <em>Process</em>.</li>
+      </ol>
+      <div class="note">
+        <strong>System requirements</strong>
+        <table class="req">
+          <tr><td>Operating system</td><td>Windows 10 or 11, 64-bit</td></tr>
+          <tr><td>Memory</td><td>8 GB RAM recommended (16 GB for scans above ~2 million points)</td></tr>
+          <tr><td>Disk space</td><td>About 250 MB</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="license" class="soft">
+    <div class="wrap">
+      <h2>Licence and privacy</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Free for academic use</h3>
+          <p>Free for students, researchers and faculty, and for universities and non-profit research institutes, including shared lab and teaching computers. You own your data and results and may publish them freely. Commercial use needs a separate licence.</p>
+          <p style="margin-top:10px"><a href="LICENSE.txt">Read the licence agreement</a> · <a href="THIRD_PARTY_LICENSES.txt">Third-party notices</a></p>
+        </div>
+        <div class="card">
+          <h3>What registration collects</h3>
+          <p>Only your name, email, institution, OrienteX version, Windows version, the time, and a random install ID. No analysis data and no computer name. Details are stored in Google Firebase for the developer, never sold, and deleted on request.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify">
+    <div class="wrap">
+      <h2>Verify your download</h2>
+      <p class="sub">Optional: check that the installer was not altered. In PowerShell, run <code>Get-FileHash OrienteX-Setup-1.0.0.exe</code> and compare with:</p>
+      <pre class="hash">SHA-256  92E5FF21BB7CF0F0DDA5BDCF770282912EA8C7557F969C4E47B30DE39CC36DCD</pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Developed by Prof. Abhinav Arya, Visvesvaraya National Institute of Technology (VNIT), Nagpur, India.</div>
+    <div>Contact: <a href="mailto:abhinav.arya74@gmail.com">abhinav.arya74@gmail.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
