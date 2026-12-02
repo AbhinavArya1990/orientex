@@ -79,6 +79,8 @@
   .btn:hover { filter: brightness(1.06); }
   .btn svg { width: 22px; height: 22px; }
   .meta { color: var(--ink-soft); font-size: 14px; }
+  .downloads { margin: 14px 0 0; color: var(--ink-soft); font-size: 15px; }
+  .downloads strong { color: var(--accent); font-size: 20px; font-variant-numeric: tabular-nums; }
   .badge {
     display: inline-block; margin-top: 18px; padding: 6px 14px; border-radius: 999px;
     background: var(--bg-soft); border: 1px solid var(--line); font-size: 14px; color: var(--ink);
@@ -153,6 +155,7 @@
         <span class="meta">Version 1.0.0 · Windows 10/11, 64-bit · 65 MB · <a href="https://github.com/AbhinavArya1990/orientex/releases">all releases</a></span>
       </div>
       <div><span class="badge">Free for non-commercial academic and research use</span></div>
+      <p class="downloads" id="dl-count" hidden></p>
       <div class="shot"><img src="assets/app-ipf-map.jpg" alt="OrienteX main window showing an IPF-Z orientation map of a two-phase scan with grain boundaries, project tree and colour legend" width="1600" height="938"></div>
     </div>
   </div>
@@ -241,6 +244,32 @@
     <div>Contact: <a href="mailto:abhinav.arya74@gmail.com">abhinav.arya74@gmail.com</a></div>
   </div>
 </footer>
+
+<script>
+// Download counter: total downloads of the Windows installer across all GitHub releases.
+// Read from GitHub's public API (no key needed). If it fails, nothing is shown.
+(function () {
+  var el = document.getElementById("dl-count");
+  if (!el || !window.fetch) return;
+  fetch("https://api.github.com/repos/AbhinavArya1990/orientex/releases?per_page=100", {
+    headers: { "Accept": "application/vnd.github+json" }
+  })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (releases) {
+      var total = 0;
+      releases.forEach(function (rel) {
+        (rel.assets || []).forEach(function (a) {
+          if (/\.exe$/i.test(a.name)) total += a.download_count || 0;
+        });
+      });
+      if (total > 0) {
+        el.innerHTML = "<strong>" + total.toLocaleString("en-IN") + "</strong> downloads so far";
+        el.hidden = false;
+      }
+    })
+    .catch(function () {});
+})();
+</script>
 
 </body>
 </html>
