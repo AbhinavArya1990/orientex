@@ -115,6 +115,10 @@
     width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
     display: grid; place-items: center; font-weight: 700; font-size: 14px;
   }
+  .guide { display: flex; gap: 18px; align-items: flex-start; }
+  .guide img { width: 120px; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 8px rgba(15,23,42,.08); flex: none; }
+  .guide .dl { display: inline-block; margin-top: 12px; font-weight: 600; }
+  @media (max-width: 520px) { .guide img { width: 90px; } }
   .note { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent-2); font-size: 15px; }
 
   pre.hash { white-space: pre-wrap; word-break: break-all; background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13px; margin: 8px 0 0; }
@@ -136,6 +140,7 @@
       <a class="opt" href="#features">Features</a>
       <a class="opt" href="#gallery">Screenshots</a>
       <a href="#start">Get started</a>
+      <a href="#guides">Guides</a>
       <a href="#license">Licence</a>
     </nav>
   </div>
@@ -199,7 +204,7 @@
         <li><strong>Download</strong> the installer and run it. Windows may show “Windows protected your PC” because the installer is new and not yet signed: click <em>More info</em>, then <em>Run anyway</em>.</li>
         <li><strong>Use OrienteX free for 14 days</strong> without registering.</li>
         <li><strong>Register once</strong> (free) to keep using it: name, email and institution. This needs an internet connection only at the moment of registering; afterwards OrienteX works offline.</li>
-        <li><strong>Open a scan</strong> with <em>File → Open</em>, then choose maps from the toolbar and charts from <em>Process</em>.</li>
+        <li><strong>Open a scan</strong> with <em>File → Open</em>, then choose maps from the toolbar and charts from <em>Process</em>. The <a href="#guides">Quick Start Guide</a> walks through each step.</li>
       </ol>
       <div class="note">
         <strong>System requirements</strong>
@@ -208,6 +213,31 @@
           <tr><td>Memory</td><td>8 GB RAM recommended (16 GB for scans above ~2 million points)</td></tr>
           <tr><td>Disk space</td><td>About 250 MB</td></tr>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="wrap">
+      <h2>Guides</h2>
+      <p class="sub">Step-by-step instructions with screenshots of OrienteX 1.0.0. Both are PDF files.</p>
+      <div class="grid">
+        <div class="card guide">
+          <a href="docs/OrienteX_Quick_Start_Guide.pdf"><img src="assets/quick-guide-cover.jpg" alt="First page of the OrienteX Quick Start Guide" width="240" height="339" loading="lazy"></a>
+          <div>
+            <h3>Quick Start Guide</h3>
+            <p>Six pages, nine steps: install, open a scan, clean up, make maps, pole figures and ODFs, grain statistics, and export.</p>
+            <a class="dl" href="docs/OrienteX_Quick_Start_Guide.pdf">Download PDF (4.4 MB)</a>
+          </div>
+        </div>
+        <div class="card guide">
+          <a href="docs/OrienteX_User_Manual.pdf"><img src="assets/user-manual-cover.jpg" alt="Cover of the OrienteX User Manual" width="240" height="339" loading="lazy"></a>
+          <div>
+            <h3>User Manual</h3>
+            <p>The complete reference in 49 pages: every map, setting, chart and export option, with troubleshooting.</p>
+            <a class="dl" href="docs/OrienteX_User_Manual.pdf">Download PDF (15 MB)</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
