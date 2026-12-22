@@ -1,0 +1,195 @@
+{
+ "updated": "2026-12-22",
+ "institutions": 28,
+ "countries": 9,
+ "users": 36,
+ "by_country": [
+  {
+   "country": "India",
+   "id": "356",
+   "institutions": 20
+  },
+  {
+   "country": "China",
+   "id": "156",
+   "institutions": 1
+  },
+  {
+   "country": "Egypt",
+   "id": "818",
+   "institutions": 1
+  },
+  {
+   "country": "Iran",
+   "id": "364",
+   "institutions": 1
+  },
+  {
+   "country": "Ireland",
+   "id": "372",
+   "institutions": 1
+  },
+  {
+   "country": "Singapore",
+   "id": "702",
+   "institutions": 1
+  },
+  {
+   "country": "South Africa",
+   "id": "710",
+   "institutions": 1
+  },
+  {
+   "country": "South Korea",
+   "id": "410",
+   "institutions": 1
+  },
+  {
+   "country": "United States",
+   "id": "840",
+   "institutions": 1
+  }
+ ],
+ "listed": [
+  {
+   "name": "Nanjing University of Aeronautics and Astronautics",
+   "city": "Nanjing",
+   "country": "China"
+  },
+  {
+   "name": "Nile University",
+   "city": "Giza",
+   "country": "Egypt"
+  },
+  {
+   "name": "Amrita Vishwa Vidyapeetham",
+   "city": "",
+   "country": "India"
+  },
+  {
+   "name": "COEP Technological University",
+   "city": "Pune",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Information Technology, Design and Manufacturing Kancheepuram",
+   "city": "Chennai",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Science",
+   "city": "Bengaluru",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Technology (BHU) Varanasi",
+   "city": "Varanasi",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Technology Bombay",
+   "city": "Mumbai",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Technology Delhi",
+   "city": "New Delhi",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Technology Kanpur",
+   "city": "Kanpur",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Technology Kharagpur",
+   "city": "Kharagpur",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Technology Palakkad",
+   "city": "Palakkad",
+   "country": "India"
+  },
+  {
+   "name": "Indian Institute of Technology Roorkee",
+   "city": "Roorkee",
+   "country": "India"
+  },
+  {
+   "name": "International Advanced Research Centre for Powder Metallurgy and New Materials (ARCI)",
+   "city": "Hyderabad",
+   "country": "India"
+  },
+  {
+   "name": "Jawaharlal Nehru Technological University Gurajada Vizianagaram",
+   "city": "Vizianagaram",
+   "country": "India"
+  },
+  {
+   "name": "KCG College of Technology",
+   "city": "Chennai",
+   "country": "India"
+  },
+  {
+   "name": "Malaviya National Institute of Technology",
+   "city": "Jaipur",
+   "country": "India"
+  },
+  {
+   "name": "National Institute of Technology Mizoram",
+   "city": "Aizawl",
+   "country": "India"
+  },
+  {
+   "name": "SR University",
+   "city": "Warangal",
+   "country": "India"
+  },
+  {
+   "name": "SRM Institute of Science and Technology",
+   "city": "Chennai",
+   "country": "India"
+  },
+  {
+   "name": "Thapar Institute of Engineering and Technology",
+   "city": "Patiala",
+   "country": "India"
+  },
+  {
+   "name": "Visvesvaraya National Institute of Technology",
+   "city": "Nagpur",
+   "country": "India"
+  },
+  {
+   "name": "Isfahan University of Technology",
+   "city": "Isfahan",
+   "country": "Iran"
+  },
+  {
+   "name": "University of Galway",
+   "city": "Galway",
+   "country": "Ireland"
+  },
+  {
+   "name": "National University of Singapore",
+   "city": "Singapore",
+   "country": "Singapore"
+  },
+  {
+   "name": "University of Johannesburg",
+   "city": "Johannesburg",
+   "country": "South Africa"
+  },
+  {
+   "name": "Jeonbuk National University",
+   "city": "Jeonju",
+   "country": "South Korea"
+  },
+  {
+   "name": "Florida International University",
+   "city": "Miami",
+   "country": "United States"
+  }
+ ]
+}
