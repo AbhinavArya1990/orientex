@@ -53,141 +53,169 @@
  "listed": [
   {
    "name": "Nanjing University of Aeronautics and Astronautics",
+   "short": "NUAA",
    "city": "Nanjing",
    "country": "China"
   },
   {
    "name": "Nile University",
+   "short": "Nile University",
    "city": "Giza",
    "country": "Egypt"
   },
   {
    "name": "Amrita Vishwa Vidyapeetham",
+   "short": "Amrita",
    "city": "",
    "country": "India"
   },
   {
    "name": "COEP Technological University",
+   "short": "COEP",
    "city": "Pune",
    "country": "India"
   },
   {
    "name": "Indian Institute of Information Technology, Design and Manufacturing Kancheepuram",
+   "short": "IIITDM Kancheepuram",
    "city": "Chennai",
    "country": "India"
   },
   {
    "name": "Indian Institute of Science",
+   "short": "IISc Bangalore",
    "city": "Bengaluru",
    "country": "India"
   },
   {
    "name": "Indian Institute of Technology (BHU) Varanasi",
+   "short": "IIT BHU",
    "city": "Varanasi",
    "country": "India"
   },
   {
    "name": "Indian Institute of Technology Bombay",
+   "short": "IIT Bombay",
    "city": "Mumbai",
    "country": "India"
   },
   {
    "name": "Indian Institute of Technology Delhi",
+   "short": "IIT Delhi",
    "city": "New Delhi",
    "country": "India"
   },
   {
    "name": "Indian Institute of Technology Kanpur",
+   "short": "IIT Kanpur",
    "city": "Kanpur",
    "country": "India"
   },
   {
    "name": "Indian Institute of Technology Kharagpur",
+   "short": "IIT Kharagpur",
    "city": "Kharagpur",
    "country": "India"
   },
   {
    "name": "Indian Institute of Technology Palakkad",
+   "short": "IIT Palakkad",
    "city": "Palakkad",
    "country": "India"
   },
   {
    "name": "Indian Institute of Technology Roorkee",
+   "short": "IIT Roorkee",
    "city": "Roorkee",
    "country": "India"
   },
   {
    "name": "International Advanced Research Centre for Powder Metallurgy and New Materials (ARCI)",
+   "short": "ARCI",
    "city": "Hyderabad",
    "country": "India"
   },
   {
    "name": "Jawaharlal Nehru Technological University Gurajada Vizianagaram",
+   "short": "JNTU-GV",
    "city": "Vizianagaram",
    "country": "India"
   },
   {
    "name": "KCG College of Technology",
+   "short": "KCG College",
    "city": "Chennai",
    "country": "India"
   },
   {
    "name": "Malaviya National Institute of Technology",
+   "short": "MNIT Jaipur",
    "city": "Jaipur",
    "country": "India"
   },
   {
    "name": "National Institute of Technology Mizoram",
+   "short": "NIT Mizoram",
    "city": "Aizawl",
    "country": "India"
   },
   {
    "name": "SR University",
+   "short": "SR University",
    "city": "Warangal",
    "country": "India"
   },
   {
    "name": "SRM Institute of Science and Technology",
+   "short": "SRMIST",
    "city": "Chennai",
    "country": "India"
   },
   {
    "name": "Thapar Institute of Engineering and Technology",
+   "short": "Thapar",
    "city": "Patiala",
    "country": "India"
   },
   {
    "name": "Visvesvaraya National Institute of Technology",
+   "short": "VNIT Nagpur",
    "city": "Nagpur",
    "country": "India"
   },
   {
    "name": "Isfahan University of Technology",
+   "short": "IUT",
    "city": "Isfahan",
    "country": "Iran"
   },
   {
    "name": "University of Galway",
+   "short": "University of Galway",
    "city": "Galway",
    "country": "Ireland"
   },
   {
    "name": "National University of Singapore",
+   "short": "NUS",
    "city": "Singapore",
    "country": "Singapore"
   },
   {
    "name": "University of Johannesburg",
+   "short": "UJ",
    "city": "Johannesburg",
    "country": "South Africa"
   },
   {
    "name": "Jeonbuk National University",
+   "short": "JBNU",
    "city": "Jeonju",
    "country": "South Korea"
   },
   {
    "name": "Florida International University",
+   "short": "FIU",
    "city": "Miami",
    "country": "United States"
   }

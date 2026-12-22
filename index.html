@@ -4,167 +4,304 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OrienteX – EBSD analysis software</title>
-<meta name="description" content="OrienteX is free Windows software for EBSD orientation and microstructure analysis: IPF, KAM, GOS and GND maps, pole figures, ODFs, grain statistics and data cleanup. Free for non-commercial academic and research use.">
+<meta name="description" content="OrienteX is free Windows software for EBSD orientation and microstructure analysis: IPF, KAM, GOS and GND maps, pole figures, ODFs, twins, recrystallisation, grain statistics and data cleanup, for cubic and hexagonal metals. Free for non-commercial academic and research use.">
+<meta name="theme-color" content="#08070f">
 <meta property="og:title" content="OrienteX – EBSD analysis software">
-<meta property="og:description" content="Free for non-commercial academic and research use. IPF, KAM, GOS and GND maps, pole figures, ODFs, grain statistics and cleanup.">
-<meta property="og:image" content="assets/app-ipf-map.jpg">
+<meta property="og:description" content="Free for non-commercial academic and research use. Maps, pole figures, ODFs, twins, recrystallisation and grain statistics for cubic and hexagonal metals.">
+<meta property="og:image" content="https://orientex.in/assets/app-main.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<script>document.documentElement.classList.add("js");</script>
 <style>
   :root {
     --bg: #ffffff;
-    --bg-soft: #f5f7fb;
-    --ink: #0f172a;
-    --ink-soft: #475569;
-    --line: #e2e8f0;
-    --accent: #e8590c;
-    --accent-ink: #ffffff;
-    --accent-2: #1d4ed8;
+    --bg-soft: #f7f6fb;
+    --ink: #0e0c1b;
+    --ink-soft: #5d5a74;
+    --line: #e8e5f1;
     --card: #ffffff;
-    --code: #f1f5f9;
-    --shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+    --violet: #7c3aed;
+    --violet-soft: #f1ebff;
+    --violet-ink: #5b21b6;
+    --orange: #f97316;
+    --code: #f3f1f9;
+    --shadow-sm: 0 1px 2px rgba(17, 12, 46, .05), 0 2px 8px rgba(17, 12, 46, .04);
+    --shadow: 0 2px 6px rgba(17, 12, 46, .05), 0 18px 40px -12px rgba(17, 12, 46, .16);
+    --radius: 18px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b1020;
-      --bg-soft: #11182c;
-      --ink: #e5e9f2;
-      --ink-soft: #a3adc2;
-      --line: #23304d;
-      --accent: #ff7a2f;
-      --accent-ink: #0b1020;
-      --accent-2: #7aa2ff;
-      --card: #131c33;
-      --code: #1a2540;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --bg: #0b0a13;
+      --bg-soft: #100e1b;
+      --ink: #eeedf6;
+      --ink-soft: #a6a2bd;
+      --line: #26233a;
+      --card: #14121f;
+      --violet: #a78bfa;
+      --violet-soft: #221b3d;
+      --violet-ink: #c4b5fd;
+      --code: #1b1829;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+      --shadow: 0 18px 40px -12px rgba(0, 0, 0, .6);
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "SF Pro Text", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent-2); }
+  a { color: var(--violet); text-decoration: none; }
+  a:hover { text-decoration: underline; }
   img { max-width: 100%; height: auto; display: block; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .display { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "SF Pro Display", Roboto, sans-serif; }
 
-  /* header */
+  /* ---------- header ---------- */
   header.top {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(8, 7, 15, .55); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    transition: background .25s;
   }
+  header.top.scrolled { background: rgba(8, 7, 15, .82); }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
-  .brand img { width: 28px; height: 28px; border-radius: 6px; }
-  nav a { color: var(--ink-soft); text-decoration: none; margin-left: 18px; font-size: 15px; }
-  nav a:hover { color: var(--ink); }
-  @media (max-width: 640px) { nav a.opt { display: none; } }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: #fff; letter-spacing: -.01em; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a { color: rgba(255, 255, 255, .72); font-size: 14.5px; padding: 6px 11px; border-radius: 8px; }
+  nav a:hover { color: #fff; background: rgba(255, 255, 255, .08); text-decoration: none; }
+  nav a.nav-dl { background: #fff; color: #120c2a; font-weight: 600; margin-left: 8px; padding: 7px 14px; border-radius: 999px; }
+  nav a.nav-dl:hover { background: #ece6ff; }
+  @media (max-width: 880px) { nav a.opt { display: none; } }
 
-  /* hero */
-  .hero { padding: 56px 0 32px; text-align: center; }
-  .hero .logo { width: min(460px, 90%); margin: 0 auto 28px; border-radius: 14px; box-shadow: var(--shadow); }
-  .hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
-  .hero p.lead { font-size: 18px; color: var(--ink-soft); max-width: 680px; margin: 0 auto 28px; }
-  .cta { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow-x: clip; color: #fff; text-align: center;
+    padding: 128px 0 0;
+    background:
+      radial-gradient(900px 520px at 18% 8%, rgba(124, 58, 237, .45), transparent 60%),
+      radial-gradient(760px 480px at 86% 18%, rgba(249, 115, 22, .26), transparent 60%),
+      radial-gradient(1000px 600px at 50% 105%, rgba(91, 33, 182, .55), transparent 65%),
+      #08070f;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  }
+  .hero .wrap { position: relative; }
+  .hero .logo { width: min(380px, 78%); margin: 0 auto 26px; mix-blend-mode: screen; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px;
+    padding: 6px 8px 6px 6px; border-radius: 999px; font-size: 14px; color: rgba(255,255,255,.88);
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  }
+  .pill b { background: linear-gradient(135deg, #8b5cf6, #f97316); color: #fff; font-size: 12px; letter-spacing: .03em; padding: 3px 10px; border-radius: 999px; }
+  .pill:hover { text-decoration: none; background: rgba(255, 255, 255, .11); }
+  .pill .arr { opacity: .6; margin-right: 6px; }
+  .hero h1 {
+    font-size: clamp(38px, 6.4vw, 74px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700;
+    margin: 0 auto 20px; max-width: 900px;
+  }
+  .grad { background: linear-gradient(100deg, #c4b5fd 0%, #f0abfc 45%, #fdba74 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: rgba(235, 232, 250, .78); max-width: 660px; margin: 0 auto 34px; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--accent); color: var(--accent-ink);
-    font-weight: 700; font-size: 18px; text-decoration: none;
-    padding: 14px 28px; border-radius: 12px; box-shadow: var(--shadow);
+    display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 16.5px;
+    padding: 14px 26px; border-radius: 999px; transition: transform .15s, box-shadow .15s, background .15s;
   }
-  .btn:hover { filter: brightness(1.06); }
-  .btn svg { width: 22px; height: 22px; }
-  .meta { color: var(--ink-soft); font-size: 14px; }
-  .downloads { margin: 14px 0 0; color: var(--ink-soft); font-size: 15px; }
-  .downloads strong { color: var(--accent); font-size: 20px; font-variant-numeric: tabular-nums; }
-  .badge {
-    display: inline-block; margin-top: 18px; padding: 6px 14px; border-radius: 999px;
-    background: var(--bg-soft); border: 1px solid var(--line); font-size: 14px; color: var(--ink);
-  }
-  .shot { margin: 40px auto 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn svg { width: 20px; height: 20px; }
+  .btn-primary { background: linear-gradient(135deg, #7c3aed, #9333ea 55%, #c026d3); color: #fff; box-shadow: 0 10px 30px -8px rgba(147, 51, 234, .75), inset 0 1px 0 rgba(255,255,255,.25); }
+  .btn-primary:hover { box-shadow: 0 14px 36px -8px rgba(147, 51, 234, .9), inset 0 1px 0 rgba(255,255,255,.25); }
+  .btn-ghost { color: #fff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, .14); }
+  .meta { margin-top: 16px; color: rgba(235, 232, 250, .55); font-size: 13.5px; }
+  .meta a { color: rgba(235, 232, 250, .8); text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
+  .hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; margin: 30px 0 0; min-height: 52px; }
+  .hero-stats div { display: flex; flex-direction: column; align-items: center; }
+  .hero-stats div[hidden] { display: none; }
+  .hero-stats b { font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .hero-stats span { font-size: 13px; color: rgba(235, 232, 250, .6); }
 
-  /* sections */
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .window {
+    position: relative; margin: 56px auto -120px; max-width: 1080px; border-radius: 14px; overflow: hidden;
+    background: #f5f4fa; border: 1px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 40px 120px -20px rgba(124, 58, 237, .55), 0 30px 60px -30px rgba(0,0,0,.8);
+  }
+  .window .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #ecebf3; border-bottom: 1px solid #dcd9e6; }
+  .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #d3d0de; }
+  .window .bar span { margin: 0 auto; font-size: 12.5px; color: #6b6882; transform: translateX(-24px); }
+  .hero-spacer { height: 120px; background: var(--bg); }
+
+  /* ---------- marquee ---------- */
+  .trust { padding: 64px 0 8px; text-align: center; }
+  .trust p { margin: 0 0 18px; color: var(--ink-soft); font-size: 14px; letter-spacing: .02em; }
+  .marquee { position: relative; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee .track { display: flex; gap: 44px; width: max-content; animation: scroll 60s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee span { white-space: nowrap; font-weight: 650; font-size: 19px; color: var(--ink); opacity: .55; letter-spacing: -.01em; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 96px 0; }
   section.soft { background: var(--bg-soft); }
-  h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .sub { color: var(--ink-soft); margin: 0 0 28px; }
-  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
-  .gallery { display: grid; gap: 22px; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; }
-  .gallery figure { grid-column: span 3; }
-  .gallery figure.third { grid-column: span 2; }
-  @media (max-width: 760px) {
-    .gallery { grid-template-columns: minmax(0, 1fr); }
-    .gallery figure, .gallery figure.third { grid-column: 1 / -1; }
+  .head { max-width: 720px; margin: 0 0 48px; }
+  .head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); margin-bottom: 12px; }
+  h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 14px; font-weight: 700; }
+  .sub { color: var(--ink-soft); margin: 0; font-size: 18px; }
+
+  /* features */
+  .features { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 980px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .features { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+  .feature { transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .feature:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--violet) 35%, var(--line)); }
+  .feature .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; background: var(--violet-soft); color: var(--violet); }
+  .feature .ic svg { width: 22px; height: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17.5px; letter-spacing: -.01em; }
+  .feature p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .feature .new { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: .04em; vertical-align: 2px; color: #fff; background: linear-gradient(135deg, #8b5cf6, #f97316); padding: 2px 8px; border-radius: 999px; }
+  .feature.span2 { grid-column: 1 / -1; }
+  @media (max-width: 620px) { .feature.span2 { grid-column: auto; } }
+
+  /* showcase */
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+  .tab {
+    font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; color: var(--ink-soft);
+    background: var(--card); border: 1px solid var(--line); padding: 9px 16px; border-radius: 999px; transition: all .15s;
   }
-  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  figure img { width: 100%; background: #fff; }
-  figcaption { padding: 10px 14px; font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); }
-  .gallery figure.wide { grid-column: 1 / -1; }
+  .tab:hover { color: var(--ink); border-color: color-mix(in srgb, var(--violet) 40%, var(--line)); }
+  .tab[aria-selected="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+  @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #0b0a13; background: #fff; border-color: #fff; } }
+  .mats { display: flex; justify-content: center; margin: 0 auto 14px; padding: 5px; gap: 4px; width: max-content; max-width: 100%;
+          background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-sm); flex-wrap: wrap; }
+  .mat { font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; color: var(--ink-soft); background: transparent;
+         border: 0; padding: 10px 20px; border-radius: 999px; transition: all .15s; }
+  .mat:hover { color: var(--ink); }
+  .mat[aria-selected="true"] { color: #fff; background: linear-gradient(135deg, #7c3aed, #c026d3); box-shadow: 0 6px 18px -6px rgba(147, 51, 234, .6); }
+  .mat small { font-weight: 500; opacity: .75; margin-left: 6px; }
+  @media (max-width: 620px) { .mats { width: auto; border-radius: 18px; } .mat { flex: 1 1 100%; } }
+  .mat-note { text-align: center; color: var(--ink-soft); font-size: 14.5px; margin: 0 0 22px; min-height: 22px; }
+  .stage { max-width: 1080px; margin: 0 auto; }
+  .stage .frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); aspect-ratio: 1700 / 960; display: grid; place-items: center; }
+  .stage .frame img { width: 100%; height: 100%; object-fit: contain; transition: opacity .25s; }
+  .stage .frame img.fade { opacity: 0; }
+  .stage .cap { text-align: center; color: var(--ink-soft); margin: 18px auto 0; max-width: 760px; font-size: 15.5px; min-height: 50px; }
+  .stage .cap b { color: var(--ink); }
 
-  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 58px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-  ol.steps li::before {
-    content: counter(s); position: absolute; left: 16px; top: 13px;
-    width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
-    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  /* new in 1.1.0 */
+  .dark {
+    color: #fff; position: relative; overflow: hidden;
+    background: radial-gradient(800px 400px at 85% 0%, rgba(249,115,22,.22), transparent 60%), radial-gradient(800px 500px at 0% 100%, rgba(124,58,237,.45), transparent 60%), #0b0916;
   }
-  .guide { display: flex; gap: 18px; align-items: flex-start; }
-  .guide img { width: 120px; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 8px rgba(15,23,42,.08); flex: none; }
-  .guide .dl { display: inline-block; margin-top: 12px; font-weight: 600; }
-  @media (max-width: 520px) { .guide img { width: 90px; } }
-  .note { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent-2); font-size: 15px; }
+  .dark .eyebrow { color: #c4b5fd; }
+  .dark .sub { color: rgba(235, 232, 250, .7); }
+  .newgrid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 980px) { .newgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .newgrid { grid-template-columns: minmax(0, 1fr); } }
+  .newgrid .item { padding: 22px; border-radius: var(--radius); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+  .newgrid .item b { display: block; font-size: 17px; margin-bottom: 6px; }
+  .newgrid .item p { margin: 0; color: rgba(235, 232, 250, .7); font-size: 15px; }
+  .newgrid .num { font-size: 13px; font-weight: 700; color: #fdba74; margin-bottom: 14px; display: block; letter-spacing: .05em; }
 
-  pre.hash { white-space: pre-wrap; word-break: break-all; background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13px; margin: 8px 0 0; }
-
-  table.req { border-collapse: collapse; width: 100%; font-size: 15px; }
-  table.req td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.req td:first-child { color: var(--ink-soft); width: 38%; padding-right: 12px; }
-
-  /* users around the world */
-  .stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 24px; }
-  .stat { flex: 1 1 160px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .stat b { display: block; font-size: 30px; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .stat span { color: var(--ink-soft); font-size: 14px; }
-  .users-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
-  @media (max-width: 760px) { .users-grid { grid-template-columns: minmax(0, 1fr); } }
-  .map { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  /* users */
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 16px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+  .stat b { display: block; font-size: 44px; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+            background: linear-gradient(120deg, var(--violet), #c026d3 60%, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { color: var(--ink-soft); font-size: 15px; }
+  .users-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); align-items: stretch; }
+  @media (max-width: 860px) { .users-grid { grid-template-columns: minmax(0, 1fr); } }
+  .map { padding: 18px; display: flex; align-items: center; }
   .map svg { width: 100%; height: auto; display: block; }
-  .map path.land { fill: var(--line); stroke: var(--card); stroke-width: 0.4; }
-  .map path.used { fill: var(--accent); stroke: var(--card); stroke-width: 0.4; }
-  ul.countries { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-  ul.countries li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--line); font-size: 15px; }
-  ul.countries li:last-child { border-bottom: 0; }
+  .map path.land { fill: color-mix(in srgb, var(--ink) 9%, var(--card)); stroke: var(--card); stroke-width: .5; }
+  .map path.used { fill: var(--violet); stroke: var(--card); stroke-width: .5; transition: fill .15s; }
+  .map path.used:hover { fill: var(--orange); fill-opacity: 1 !important; }
+  ul.countries { list-style: none; margin: 0; padding: 8px 0; }
+  ul.countries li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 22px; font-size: 15px; }
+  ul.countries li + li { border-top: 1px solid var(--line); }
   ul.countries li span { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .listed { margin-top: 24px; }
-  .listed h3 { font-size: 17px; margin: 0 0 10px; }
+  .listed { margin-top: 36px; }
+  .listed h3 { font-size: 17px; margin: 0 0 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
-  .chip small { color: var(--ink-soft); }
-  .fine { color: var(--ink-soft); font-size: 13px; margin: 16px 0 0; }
+  .chip { padding: 7px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+  .chip small { color: var(--ink-soft); margin-left: 4px; }
+  .fine { color: var(--ink-soft); font-size: 13.5px; margin: 24px 0 0; }
 
-  footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+  /* get started */
+  .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); counter-reset: s; margin: 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; position: relative; padding: 24px; }
+  .steps li::before {
+    content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; margin-bottom: 16px;
+    background: linear-gradient(135deg, #7c3aed, #c026d3); color: #fff; font-weight: 700; font-size: 15px;
+  }
+  .steps li strong { display: block; font-size: 17px; margin-bottom: 6px; letter-spacing: -.01em; }
+  .steps li p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .req { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0; overflow: hidden; }
+  @media (max-width: 680px) { .req { grid-template-columns: minmax(0, 1fr); } }
+  .req div { padding: 18px 24px; }
+  .req div + div { border-left: 1px solid var(--line); }
+  @media (max-width: 680px) { .req div + div { border-left: 0; border-top: 1px solid var(--line); } }
+  .req small { display: block; color: var(--ink-soft); font-size: 13px; margin-bottom: 2px; }
+
+  /* guides & licence */
+  .two { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .guide { display: flex; gap: 22px; align-items: center; transition: transform .2s, box-shadow .2s; }
+  .guide:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .guide img { width: 112px; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 8px 20px -8px rgba(17, 12, 46, .3); flex: none; transform: rotate(-2deg); }
+  .guide h3 { margin: 0 0 6px; font-size: 18px; }
+  .guide p { margin: 0 0 12px; color: var(--ink-soft); font-size: 15px; }
+  .guide .dl { font-weight: 650; }
+  @media (max-width: 460px) { .guide img { width: 84px; } }
+  .lic h3 { margin: 0 0 8px; font-size: 18px; }
+  .lic p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .lic .links { margin-top: 14px; font-weight: 600; font-size: 15px; }
+  .verify { margin-top: 16px; }
+  .verify p { margin: 0 0 10px; color: var(--ink-soft); font-size: 15px; }
+  pre.hash { margin: 0; white-space: pre-wrap; word-break: break-all; background: var(--code); border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+
+  /* final cta + footer */
+  .final { text-align: center; padding: 110px 0; }
+  .final h2 { color: #fff; }
+  .final .lead { color: rgba(235, 232, 250, .72); font-size: 18px; margin: 0 auto 32px; max-width: 640px; }
+  footer { background: #08070f; color: rgba(235, 232, 250, .6); font-size: 14px; padding: 40px 0 48px; border-top: 1px solid rgba(255,255,255,.07); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+  footer a { color: rgba(235, 232, 250, .85); }
+  footer .brand { font-size: 15px; }
+
+  /* reveal on scroll (only with JS) */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee .track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+    .marquee .track [aria-hidden] { display: none; }
+  }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/favicon.png" alt="">OrienteX</a>
     <nav>
       <a class="opt" href="#features">Features</a>
-      <a class="opt" href="#gallery">Screenshots</a>
+      <a class="opt" href="#showcase">Screenshots</a>
       <a class="opt" href="#users" id="nav-users" hidden>Users</a>
-      <a href="#start">Get started</a>
-      <a href="#guides">Guides</a>
-      <a href="#license">Licence</a>
+      <a class="opt" href="#start">Get started</a>
+      <a class="opt" href="#guides">Guides</a>
+      <a class="opt" href="#license">Licence</a>
+      <a class="nav-dl" href="https://github.com/AbhinavArya1990/orientex/releases/download/v1.1.0/OrienteX-Setup-1.1.0.exe">Download</a>
     </nav>
   </div>
 </header>
@@ -172,163 +309,287 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <img class="logo" src="assets/logo.jpg" alt="OrienteX logo" width="1176" height="486">
-      <h1>EBSD orientation and microstructure analysis</h1>
-      <p class="lead">Load EBSD scans, clean them up, and produce maps, pole figures, ODFs and grain statistics ready for papers and theses.</p>
+      <img class="logo" src="assets/logo.jpg" alt="OrienteX" width="1176" height="486">
+      <div><a class="pill" href="#new"><b>NEW</b> Version 1.1.0: twin analysis, recrystallisation, partitions and more <span class="arr">→</span></a></div>
+      <h1 class="display">EBSD analysis,<br><span class="grad">beautifully simple.</span></h1>
+      <p class="lead">Load EBSD scans, clean them up, and produce orientation maps, pole figures, ODFs and grain statistics ready for papers and theses. Free for academic research.</p>
       <div class="cta">
-        <a class="btn" href="https://github.com/AbhinavArya1990/orientex/releases/download/v1.1.0/OrienteX-Setup-1.1.0.exe">
+        <a class="btn btn-primary" href="https://github.com/AbhinavArya1990/orientex/releases/download/v1.1.0/OrienteX-Setup-1.1.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
           Download for Windows
         </a>
-        <span class="meta">Version 1.1.0 · Windows 10/11, 64-bit · 66 MB · <a href="https://github.com/AbhinavArya1990/orientex/releases/tag/v1.1.0">what’s new</a> · <a href="https://github.com/AbhinavArya1990/orientex/releases">all releases</a></span>
+        <a class="btn btn-ghost" href="#showcase">See it in action</a>
       </div>
-      <div><span class="badge">Free for non-commercial academic and research use</span></div>
-      <p class="downloads" id="dl-count" hidden></p>
-      <p class="downloads" id="dl-inst" hidden></p>
-      <div class="shot"><img src="assets/app-ipf-map.jpg" alt="OrienteX main window showing an IPF-Z orientation map of a two-phase scan with grain boundaries, project tree and colour legend" width="1600" height="938"></div>
+      <div class="meta">Version 1.1.0 · Windows 10/11, 64-bit · 66 MB · <a href="https://github.com/AbhinavArya1990/orientex/releases/tag/v1.1.0">What’s new</a> · <a href="https://github.com/AbhinavArya1990/orientex/releases">All releases</a></div>
+      <div class="hero-stats">
+        <div id="hs-dl" hidden><b></b><span>downloads</span></div>
+        <div id="hs-inst" hidden><b></b><span>institutions</span></div>
+        <div id="hs-ctry" hidden><b></b><span>countries</span></div>
+      </div>
+      <div class="window">
+        <div class="bar"><i></i><i></i><i></i><span>OrienteX 1.1.0 · FCC high-entropy alloy, annealed</span></div>
+        <img src="assets/app-main.jpg" alt="OrienteX main window showing an IPF-Z orientation map of an annealed FCC high-entropy alloy with many annealing twins, the project tree and the cubic colour key" width="1700" height="932" fetchpriority="high">
+      </div>
     </div>
   </div>
+  <div class="hero-spacer"></div>
 
-  <section id="features" class="soft">
+  <div class="trust" id="trust" hidden>
+    <p>Registered at universities and research labs including</p>
+    <div class="marquee"><div class="track" id="trust-track"></div></div>
+  </div>
+
+  <section id="features">
     <div class="wrap">
-      <h2>Features</h2>
-      <p class="sub">Everything for a typical EBSD study in one desktop application.</p>
-      <div class="grid">
-        <div class="card"><h3>Common scan formats</h3><p>Opens EDAX/TSL .ang and .osc, Oxford .ctf and .h5oina, and .h5 files, on square and hexagonal grids.</p></div>
-        <div class="card"><h3>Orientation maps</h3><p>IPF-X/Y/Z, phase and IQ maps with grain, low-angle and CSL boundary overlays and scale bars.</p></div>
-        <div class="card"><h3>Local misorientation</h3><p>KAM, GOS and GND density maps, with distribution charts and mean values.</p></div>
-        <div class="card"><h3>Texture</h3><p>Pole figures, inverse pole figures and ODF sections with contours, ready to save at 600 dpi or as PDF/SVG.</p></div>
-        <div class="card"><h3>Twins and recrystallisation</h3><p>Twin boundaries and twin-related domains for cubic (Σ3, Σ9, Σ27) and hexagonal twins, recrystallised fraction, and texture component maps including fibres.</p></div>
-        <div class="card"><h3>Partitions</h3><p>Split a scan into subsets by quality, orientation or grain properties and compare their grain size, GOS, KAM and misorientation in one chart.</p></div>
-        <div class="card"><h3>Grain statistics</h3><p>Grain size (equivalent circle, linear intercept), misorientation, GBCD, Schmid and Taylor factors, per phase.</p></div>
-        <div class="card"><h3>Data cleanup</h3><p>Quality thresholds, spike removal, neighbour orientation correlation, grain dilation and edge-preserving smoothing, with undo.</p></div>
-        <div class="card"><h3>Cubic and hexagonal phases</h3><p>Crystal symmetry is read from the file for each phase, so multiphase scans such as α+β titanium are handled correctly.</p></div>
-        <div class="card"><h3>Projects and export</h3><p>Save projects with all computed results, export charts as text, and export cleaned data back to .ang.</p></div>
+      <div class="head reveal">
+        <span class="eyebrow">Features</span>
+        <h2 class="display">Everything for an EBSD study, in one app.</h2>
+        <p class="sub">From raw scan to publication figures, without scripting.</p>
+      </div>
+      <div class="features">
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Common scan formats</h3><p>EDAX/TSL .ang and .osc, Oxford .ctf and .h5oina, and .h5 files, on square and hexagonal grids.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10l5-3 5 4 4-2 4 3M8 21l2-6 5 1 2 5"/></svg></div><h3>Orientation maps</h3><p>IPF-X/Y/Z, phase and IQ maps with grain, low-angle and CSL boundary overlays and scale bars.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Local misorientation</h3><p>KAM, GOS and GND density maps, with distribution charts and mean values.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v18M3 12h18"/></svg></div><h3>Texture</h3><p>Pole figures, inverse pole figures and ODF sections with contours, saved at 600 dpi or as PDF/SVG.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M12 22V12m0 0l8.5-5M12 12L3.5 7"/></svg></div><h3>Twins and recrystallisation <span class="new">NEW</span></h3><p>Twin boundaries and twin-related domains for cubic (Σ3, Σ9, Σ27) and hexagonal twins, recrystallised fraction, and texture component and fibre maps.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Partitions <span class="new">NEW</span></h3><p>Split a scan by quality, orientation or grain properties and compare grain size, GOS, KAM and misorientation in one chart.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Grain statistics</h3><p>Grain size (equivalent circle, linear intercept), misorientation, GBCD, Schmid and Taylor factors, per phase.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8zM5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6z"/></svg></div><h3>Data cleanup</h3><p>Quality thresholds, spike removal, neighbour orientation correlation, grain dilation and edge-preserving smoothing, with undo.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/></svg></div><h3>Cubic and hexagonal phases</h3><p>Crystal symmetry is read from the file for each phase, so multiphase scans such as FCC + BCC alloys, duplex steels or α+β titanium are handled correctly.</p></div>
+        <div class="card feature span2 reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></div><h3>Projects and export</h3><p>Save projects with every computed map, chart, pole figure and ODF, and reopen them instantly. Export charts as text, and cleaned data back to .ang.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="gallery">
+  <section id="showcase" class="soft">
     <div class="wrap">
-      <h2>Screenshots</h2>
-      <p class="sub">Example results from a two-phase scan (FCC + BCC, 834 × 835 points at 0.06 µm), after cleanup in OrienteX.</p>
-      <div class="gallery">
-        <figure class="wide"><img src="assets/pole-figures.jpg" alt="{100}, {110} and {111} pole figures of the FCC phase in multiples of random distribution" width="1400" height="455" loading="lazy"><figcaption>Pole figures of the FCC phase, with contours on a shared MRD scale</figcaption></figure>
-        <figure class="wide"><img src="assets/odf-sections.jpg" alt="ODF sections of the FCC phase at phi2 = 0, 45 and 65 degrees" width="1333" height="462" loading="lazy"><figcaption>ODF sections of the FCC phase (Bunge Euler angles)</figcaption></figure>
-        <figure class="third"><img src="assets/phase-map.jpg" alt="Phase map: FCC phase in red, BCC phase in green, with grain boundaries" width="900" height="901" loading="lazy"><figcaption>Phase map: FCC (red) and BCC (green)</figcaption></figure>
-        <figure class="third"><img src="assets/kam-map.jpg" alt="Kernel average misorientation map with grain boundaries" width="900" height="901" loading="lazy"><figcaption>Kernel average misorientation (KAM) map</figcaption></figure>
-        <figure class="third"><img src="assets/kam-distribution.jpg" alt="KAM distribution chart with mean 0.391 degrees and median 0.339 degrees" width="900" height="820" loading="lazy"><figcaption>KAM distribution with mean and median</figcaption></figure>
+      <div class="head center reveal">
+        <span class="eyebrow">See it in action</span>
+        <h2 class="display">Real results, for every metal.</h2>
+        <p class="sub">Three real scans, each cleaned up and analysed in OrienteX.</p>
+      </div>
+      <div class="mats reveal" role="tablist" id="mats"></div>
+      <p class="mat-note reveal" id="mat-note"></p>
+      <div class="tabs reveal" role="tablist" id="tabs"></div>
+      <div class="stage reveal">
+        <div class="frame"><img id="stage-img" src="assets/app-main.jpg" alt="OrienteX screenshot" width="1700" height="932" loading="lazy"></div>
+        <p class="cap" id="stage-cap"></p>
       </div>
     </div>
   </section>
 
-  <section id="users" class="soft" hidden>
+  <section id="new" class="dark">
     <div class="wrap">
-      <h2>Used around the world</h2>
-      <p class="sub">Institutions where OrienteX has been registered.</p>
-      <div class="stats">
-        <div class="stat"><b id="u-inst"></b><span>institutions</span></div>
-        <div class="stat"><b id="u-ctry"></b><span>countries</span></div>
-        <div class="stat"><b id="u-users"></b><span>registered users</span></div>
+      <div class="head reveal">
+        <span class="eyebrow">New in 1.1.0</span>
+        <h2 class="display">More analysis, for every metal.</h2>
+        <p class="sub">The biggest update since the first release.</p>
       </div>
-      <div class="users-grid">
-        <div class="map" id="u-map" aria-label="World map of countries with OrienteX users"></div>
-        <ul class="countries" id="u-list"></ul>
+      <div class="newgrid">
+        <div class="item reveal"><span class="num">01</span><b>Twin analysis</b><p>Annealing twins (Σ3, Σ9, Σ27) in FCC metals and deformation twins in hexagonal metals, with twin-related domains and twinned area.</p></div>
+        <div class="item reveal"><span class="num">02</span><b>Recrystallisation and texture</b><p>Recrystallised, substructured and deformed fractions, texture component and fibre maps, and full hexagonal symmetry alongside cubic.</p></div>
+        <div class="item reveal"><span class="num">03</span><b>Partitions</b><p>Split a scan by phase, quality, orientation or grain properties and compare the subsets in one chart.</p></div>
+        <div class="item reveal"><span class="num">04</span><b>A fresh interface</b><p>A clean new design, a start screen for recent scans, one-click updates and feedback from the Help menu.</p></div>
       </div>
-      <div class="listed" id="u-listed" hidden>
-        <h3>Some of the institutions using OrienteX</h3>
+    </div>
+  </section>
+
+  <section id="users" hidden>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Community</span>
+        <h2 class="display">Used around the world.</h2>
+        <p class="sub">Institutions where OrienteX has been registered.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="card stat"><b id="u-inst"></b><span>institutions</span></div>
+        <div class="card stat"><b id="u-ctry"></b><span>countries</span></div>
+        <div class="card stat"><b id="u-users"></b><span>registered users</span></div>
+      </div>
+      <div class="users-grid reveal">
+        <div class="card map" id="u-map" aria-label="World map of countries with OrienteX users"></div>
+        <div class="card" style="padding:0"><ul class="countries" id="u-list"></ul></div>
+      </div>
+      <div class="listed reveal" id="u-listed" hidden>
+        <h3>Institutions using OrienteX</h3>
         <div class="chips" id="u-chips"></div>
       </div>
       <p class="fine">Counts come from registrations and are updated from time to time (last update <span id="u-date"></span>). No personal details are shown. To have your institution removed, <a href="mailto:abhinav.arya74@gmail.com">email us</a>.</p>
     </div>
   </section>
 
-  <section id="start">
+  <section id="start" class="soft">
     <div class="wrap">
-      <h2>Get started</h2>
-      <p class="sub">Installation takes about a minute and needs no administrator rights.</p>
+      <div class="head reveal">
+        <span class="eyebrow">Get started</span>
+        <h2 class="display">Up and running in a minute.</h2>
+        <p class="sub">No administrator rights needed.</p>
+      </div>
       <ol class="steps">
-        <li><strong>Download</strong> the installer and run it. Windows may show “Windows protected your PC” because the installer is new and not yet signed: click <em>More info</em>, then <em>Run anyway</em>.</li>
-        <li><strong>Use OrienteX free for 14 days</strong> without registering.</li>
-        <li><strong>Register once</strong> (free) to keep using it: name, email and institution. This needs an internet connection only at the moment of registering; afterwards OrienteX works offline.</li>
-        <li><strong>Open a scan</strong> with <em>File → Open</em>, then choose maps from the toolbar and charts from <em>Process</em>. The <a href="#guides">Quick Start Guide</a> walks through each step.</li>
-        <li><strong>Stay up to date:</strong> from version 1.1.0, OrienteX tells you when a new version is out and installs it with one click. Already on 1.0.0? Download 1.1.0 above and install it over your copy; your registration is kept.</li>
+        <li class="card reveal"><strong>Download and install</strong><p>Run the installer. If Windows shows “Windows protected your PC”, click <em>More info</em>, then <em>Run anyway</em>: the installer is new and not yet signed.</p></li>
+        <li class="card reveal"><strong>Try it for 14 days</strong><p>Use every feature free, without registering.</p></li>
+        <li class="card reveal"><strong>Register once, free</strong><p>Name, email and institution. Internet is needed only at that moment; afterwards OrienteX works offline.</p></li>
+        <li class="card reveal"><strong>Open a scan</strong><p><em>File → Open</em>, then pick maps from the toolbar and charts from <em>Process</em>. The <a href="#guides">Quick Start Guide</a> walks through each step.</p></li>
+        <li class="card reveal"><strong>Stay up to date</strong><p>From 1.1.0, updates install with one click. On 1.0.0? Install 1.1.0 over your copy; your registration is kept.</p></li>
       </ol>
-      <div class="note">
-        <strong>System requirements</strong>
-        <table class="req">
-          <tr><td>Operating system</td><td>Windows 10 or 11, 64-bit</td></tr>
-          <tr><td>Memory</td><td>8 GB RAM recommended (16 GB for scans above ~2 million points)</td></tr>
-          <tr><td>Disk space</td><td>About 250 MB</td></tr>
-        </table>
+      <div class="card req reveal">
+        <div><small>Operating system</small>Windows 10 or 11, 64-bit</div>
+        <div><small>Memory</small>8 GB RAM (16 GB above ~2 million points)</div>
+        <div><small>Disk space</small>About 250 MB</div>
       </div>
     </div>
   </section>
 
   <section id="guides">
     <div class="wrap">
-      <h2>Guides</h2>
-      <p class="sub">Step-by-step instructions with screenshots of OrienteX 1.0.0. Both are PDF files.</p>
-      <div class="grid">
-        <div class="card guide">
-          <a href="docs/OrienteX_Quick_Start_Guide.pdf"><img src="assets/quick-guide-cover.jpg" alt="First page of the OrienteX Quick Start Guide" width="240" height="339" loading="lazy"></a>
-          <div>
-            <h3>Quick Start Guide</h3>
-            <p>Six pages, nine steps: install, open a scan, clean up, make maps, pole figures and ODFs, grain statistics, and export.</p>
-            <a class="dl" href="docs/OrienteX_Quick_Start_Guide.pdf">Download PDF (4.4 MB)</a>
-          </div>
-        </div>
-        <div class="card guide">
-          <a href="docs/OrienteX_User_Manual.pdf"><img src="assets/user-manual-cover.jpg" alt="Cover of the OrienteX User Manual" width="240" height="339" loading="lazy"></a>
-          <div>
-            <h3>User Manual</h3>
-            <p>The complete reference in 49 pages: every map, setting, chart and export option, with troubleshooting.</p>
-            <a class="dl" href="docs/OrienteX_User_Manual.pdf">Download PDF (15 MB)</a>
-          </div>
-        </div>
+      <div class="head reveal">
+        <span class="eyebrow">Guides</span>
+        <h2 class="display">Learn it step by step.</h2>
+        <p class="sub">Instructions with screenshots of OrienteX 1.0.0. Both are PDF files.</p>
+      </div>
+      <div class="two">
+        <a class="card guide reveal" href="docs/OrienteX_Quick_Start_Guide.pdf" style="color:inherit;text-decoration:none">
+          <img src="assets/quick-guide-cover.jpg" alt="First page of the OrienteX Quick Start Guide" width="240" height="339" loading="lazy">
+          <div><h3>Quick Start Guide</h3><p>Six pages, nine steps: install, open a scan, clean up, make maps, pole figures and ODFs, grain statistics, and export.</p><span class="dl" style="color:var(--violet)">Download PDF · 4.4 MB →</span></div>
+        </a>
+        <a class="card guide reveal" href="docs/OrienteX_User_Manual.pdf" style="color:inherit;text-decoration:none">
+          <img src="assets/user-manual-cover.jpg" alt="Cover of the OrienteX User Manual" width="240" height="339" loading="lazy">
+          <div><h3>User Manual</h3><p>The complete reference in 49 pages: every map, setting, chart and export option, with troubleshooting.</p><span class="dl" style="color:var(--violet)">Download PDF · 15 MB →</span></div>
+        </a>
       </div>
     </div>
   </section>
 
   <section id="license" class="soft">
     <div class="wrap">
-      <h2>Licence and privacy</h2>
-      <div class="grid">
-        <div class="card">
+      <div class="head reveal">
+        <span class="eyebrow">Licence and privacy</span>
+        <h2 class="display">Free for research. Your data stays yours.</h2>
+      </div>
+      <div class="two">
+        <div class="card lic reveal">
           <h3>Free for academic use</h3>
           <p>Free for students, researchers and faculty, and for universities and non-profit research institutes, including shared lab and teaching computers. You own your data and results and may publish them freely. Commercial use needs a separate licence.</p>
-          <p style="margin-top:10px"><a href="LICENSE.txt">Read the licence agreement</a> · <a href="THIRD_PARTY_LICENSES.txt">Third-party notices</a></p>
+          <div class="links"><a href="LICENSE.txt">Licence agreement</a> · <a href="THIRD_PARTY_LICENSES.txt">Third-party notices</a></div>
         </div>
-        <div class="card">
+        <div class="card lic reveal">
           <h3>What registration collects</h3>
           <p>Only your name, email, institution, OrienteX version, Windows version, the time, and a random install ID. No analysis data and no computer name. Details are stored in Google Firebase for the developer, never sold, and deleted on request. This site shows total numbers of users, institutions and countries, and the names of institutions where OrienteX is registered, never your name or email. To have your institution removed from the list, email the contact below. Feedback sent from <em>Help → Send feedback</em> includes only your message, the name and email you choose to give, and the same version details.</p>
         </div>
       </div>
+      <div class="card verify reveal" id="verify">
+        <h3 style="margin:0 0 6px;font-size:18px">Verify your download</h3>
+        <p>Optional: check that the installer was not altered. In PowerShell, run <code>Get-FileHash OrienteX-Setup-1.1.0.exe</code> and compare with:</p>
+        <pre class="hash">SHA-256  E3DEC38706E97D878A02B0958EFCE21AFF792DCF59BD2EEAA6C0A34712150688</pre>
+      </div>
     </div>
   </section>
 
-  <section id="verify">
-    <div class="wrap">
-      <h2>Verify your download</h2>
-      <p class="sub">Optional: check that the installer was not altered. In PowerShell, run <code>Get-FileHash OrienteX-Setup-1.1.0.exe</code> and compare with:</p>
-      <pre class="hash">SHA-256  E3DEC38706E97D878A02B0958EFCE21AFF792DCF59BD2EEAA6C0A34712150688</pre>
+  <section class="dark final">
+    <div class="wrap reveal">
+      <h2 class="display">Ready to analyse your scans?</h2>
+      <p class="lead">Free for non-commercial academic and research use. Windows 10 and 11.</p>
+      <a class="btn btn-primary" href="https://github.com/AbhinavArya1990/orientex/releases/download/v1.1.0/OrienteX-Setup-1.1.0.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+        Download OrienteX 1.1.0
+      </a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
+    <a class="brand" href="#"><img src="assets/favicon.png" alt="">OrienteX</a>
     <div>Developed by Prof. Abhinav Arya, Visvesvaraya National Institute of Technology (VNIT), Nagpur, India.</div>
-    <div>Contact: <a href="mailto:abhinav.arya74@gmail.com">abhinav.arya74@gmail.com</a></div>
+    <div><a href="mailto:abhinav.arya74@gmail.com">abhinav.arya74@gmail.com</a></div>
   </div>
 </footer>
 
 <script>
+// Header: darker once the page scrolls.
+(function () {
+  var h = document.getElementById("top");
+  function f() { h.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", f, { passive: true }); f();
+})();
+
+// Reveal sections as they scroll into view.
+(function () {
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        var sibs = Array.prototype.indexOf.call(en.target.parentNode.children, en.target);
+        en.target.style.transitionDelay = Math.min(sibs, 6) * 60 + "ms";
+        en.target.classList.add("in"); io.unobserve(en.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+// Screenshot showcase: pick a material, then a view.
+(function () {
+  var SETS = [
+    { name: "FCC alloy", note: "Annealed FCC high-entropy alloy · 715 × 643 points at 0.7 µm · Oxford .ctf", views: [
+      ["Orientation map", "app-main.jpg", "<b>IPF-Z orientation map</b> with grain boundaries: an annealed microstructure full of straight annealing twins."],
+      ["Twin analysis", "fcc-twins.jpg", "<b>Twin analysis</b>: Σ3 boundaries make up 40 % of the boundary length. Grains joined into twin-related domains, with grain size with and without twins."],
+      ["Pole figures", "fcc-pole-figures.jpg", "<b>Pole figures</b> {100}, {110} and {111}, contoured in multiples of random (MRD)."],
+      ["ODF", "fcc-odf.jpg", "<b>ODF sections</b> at φ₂ = 0°, 45° and 65°, with the texture index J."],
+      ["Recrystallisation", "fcc-recrystallised.jpg", "<b>Recrystallised fraction</b>: grains classed as recrystallised, substructured or deformed by their grain orientation spread."]
+    ]},
+    { name: "Dual-phase alloy", note: "FCC + BCC alloy · 834 × 835 points at 0.06 µm · Oxford .ctf", views: [
+      ["Phase map", "dual-phase-map.jpg", "<b>Phase map</b> of the FCC and BCC phases, with the area fraction of each phase."],
+      ["Orientation map", "dual-ipf.jpg", "<b>IPF-Z orientation map</b> of both phases, each coloured with its own crystal symmetry."],
+      ["KAM", "dual-kam.jpg", "<b>Kernel average misorientation</b>: local misorientation inside the grains of both phases."],
+      ["Pole figures", "dual-pole-figures.jpg", "<b>Pole figures of the FCC phase</b> alone: every texture plot can be limited to one phase."]
+    ]},
+    { name: "Titanium", note: "α-titanium (HCP) on a hexagonal grid · 41,705 points at 0.37 µm · EDAX .ang", views: [
+      ["Orientation map", "hcp-ipf.jpg", "<b>IPF-Z orientation map</b> on a hexagonal scan grid, with the hexagonal colour key."],
+      ["Pole figures", "hcp-pole-figures.jpg", "<b>Pole figures</b> {0001}, {10-10} and {11-20} with hexagonal symmetry."],
+      ["Inverse pole figures", "hcp-ipf-triangles.jpg", "<b>Inverse pole figures</b> along X, Y and Z on the hexagonal fundamental zone."],
+      ["Schmid factor", "hcp-schmid.jpg", "<b>Schmid factor map</b> for basal, prismatic and pyramidal ⟨c+a⟩ slip, weighted by relative CRSS."]
+    ]}
+  ];
+  var mats = document.getElementById("mats"), tabs = document.getElementById("tabs"),
+      note = document.getElementById("mat-note"), img = document.getElementById("stage-img"), cap = document.getElementById("stage-cap");
+  function show(v) {
+    img.classList.add("fade");
+    var next = new Image(); next.src = "assets/" + v[1];
+    next.onload = function () { img.src = next.src; img.alt = v[0] + " in OrienteX"; img.classList.remove("fade"); };
+    cap.innerHTML = v[2];
+  }
+  function pick(i) {
+    var set = SETS[i];
+    Array.prototype.forEach.call(mats.children, function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    note.textContent = set.note;
+    tabs.innerHTML = "";
+    set.views.forEach(function (v, k) {
+      var b = document.createElement("button");
+      b.className = "tab"; b.setAttribute("role", "tab"); b.textContent = v[0];
+      b.setAttribute("aria-selected", k === 0 ? "true" : "false");
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(tabs.children, function (o) { o.setAttribute("aria-selected", o === b ? "true" : "false"); });
+        show(v);
+      });
+      tabs.appendChild(b);
+    });
+    show(set.views[0]);
+  }
+  SETS.forEach(function (set, i) {
+    var b = document.createElement("button");
+    b.className = "mat"; b.setAttribute("role", "tab"); b.textContent = set.name;
+    b.addEventListener("click", function () { pick(i); });
+    mats.appendChild(b);
+  });
+  pick(0);
+})();
+
 // Download counter: total downloads of the Windows installer across all GitHub releases.
 // Read from GitHub's public API (no key needed). If it fails, nothing is shown.
 (function () {
-  var el = document.getElementById("dl-count");
-  if (!el || !window.fetch) return;
+  if (!window.fetch) return;
   fetch("https://api.github.com/repos/AbhinavArya1990/orientex/releases?per_page=100", {
     headers: { "Accept": "application/vnd.github+json" }
   })
@@ -336,13 +597,11 @@
     .then(function (releases) {
       var total = 0;
       releases.forEach(function (rel) {
-        (rel.assets || []).forEach(function (a) {
-          if (/\.exe$/i.test(a.name)) total += a.download_count || 0;
-        });
+        (rel.assets || []).forEach(function (a) { if (/\.exe$/i.test(a.name)) total += a.download_count || 0; });
       });
       if (total > 0) {
-        el.innerHTML = "<strong>" + total.toLocaleString("en-IN") + "</strong> downloads so far";
-        el.hidden = false;
+        var el = document.getElementById("hs-dl");
+        el.querySelector("b").textContent = total.toLocaleString("en-IN"); el.hidden = false;
       }
     })
     .catch(function () {});
@@ -376,14 +635,22 @@
       if (d.listed && d.listed.length) {
         document.getElementById("u-chips").innerHTML = d.listed.map(function (i) {
           var where = [i.city, i.country].filter(Boolean).join(", ");
-          return '<span class="chip">' + esc(i.name) + (where ? " <small>" + esc(where) + "</small>" : "") + "</span>";
+          return '<span class="chip">' + esc(i.name) + (where ? "<small>" + esc(where) + "</small>" : "") + "</span>";
         }).join("");
         document.getElementById("u-listed").hidden = false;
+        // Scrolling strip of short names under the hero.
+        var names = d.listed.map(function (i) { return esc(i.short || i.name); });
+        for (var k = names.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = names[k]; names[k] = names[j]; names[j] = t; }
+        var row = names.map(function (n) { return "<span>" + n + "</span>"; }).join("");
+        document.getElementById("trust-track").innerHTML = row + '<span aria-hidden="true" style="display:contents">' + row.replace(/<span>/g, '<span aria-hidden="true">') + "</span>";
+        document.getElementById("trust").hidden = false;
       }
       sec.hidden = false;
       document.getElementById("nav-users").hidden = false;
-      var hero = document.getElementById("dl-inst");
-      if (hero) { hero.innerHTML = "Used at <strong>" + fmt(d.institutions) + "</strong> institutions in <strong>" + fmt(d.countries) + "</strong> countries"; hero.hidden = false; }
+      var hi = document.getElementById("hs-inst"), hc = document.getElementById("hs-ctry");
+      hi.querySelector("b").textContent = fmt(d.institutions); hi.hidden = false;
+      hc.querySelector("b").textContent = fmt(d.countries); hc.hidden = false;
+      sec.querySelectorAll(".reveal").forEach(function (e) { e.classList.add("in"); });
       return drawMap(d);
     })
     .catch(function () {});
@@ -399,15 +666,15 @@
       .then(function (world) {
         var used = {}, max = 1;
         d.by_country.forEach(function (c) { used[c.id] = c; if (c.institutions > max) max = c.institutions; });
-        var land = world.features;
-        var W = 960, H = 470;
+        var land = world.features.filter(function (f) { return f.id !== "010"; });  // leave out Antarctica
+        var W = 960, H = 440;
         var proj = d3.geoNaturalEarth1().fitSize([W, H], { type: "FeatureCollection", features: land });
         var path = d3.geoPath(proj);
         var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img"><title>Countries with OrienteX users</title>';
         land.forEach(function (f) {
           var c = used[f.id];
           if (c) {
-            var op = (0.45 + 0.55 * Math.sqrt(c.institutions / max)).toFixed(2);
+            var op = (0.5 + 0.5 * Math.sqrt(c.institutions / max)).toFixed(2);
             svg += '<path class="used" style="fill-opacity:' + op + '" d="' + path(f) + '"><title>' +
                    esc(c.country) + ": " + c.institutions + (c.institutions === 1 ? " institution" : " institutions") + "</title></path>";
           } else {
