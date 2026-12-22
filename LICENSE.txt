@@ -1,5 +1,5 @@
 OrienteX End-User License Agreement (EULA)
-Version 1.1 — free for non-commercial academic and research use
+Version 1.2 — free for non-commercial academic and research use
 ==========================================================================
 
 Copyright (c) 2026 Abhinav Arya,
@@ -108,6 +108,18 @@ name or any analysis data.
   provide user support, and to send occasional important notices about
   the Software (such as bug fixes). Registration details are not used for
   advertising.
+
+  Website: orientex.in may show total numbers of registered users,
+  institutions and countries, and the names of institutions where the
+  Software is registered. Your own name and email address are never shown.
+  You can ask for your institution's name to be removed at any time.
+
+  Feedback: if you use Help > Send feedback, the Software sends your
+  message, the type of feedback, the name and email address you choose to
+  give (both optional), the Software version, the operating system, the
+  time and the installation identifier. Feedback is used only to answer
+  you and to fix and improve the Software, and is stored, kept and deleted
+  on request in the same way as registrations.
 
   Storage: registrations are stored in Google Firebase (Cloud Firestore),
   with Google acting as the Licensor's service provider. Your details are

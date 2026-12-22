@@ -127,6 +127,28 @@
   table.req td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.req td:first-child { color: var(--ink-soft); width: 38%; padding-right: 12px; }
 
+  /* users around the world */
+  .stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 24px; }
+  .stat { flex: 1 1 160px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--ink-soft); font-size: 14px; }
+  .users-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 760px) { .users-grid { grid-template-columns: minmax(0, 1fr); } }
+  .map { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .map svg { width: 100%; height: auto; display: block; }
+  .map path.land { fill: var(--line); stroke: var(--card); stroke-width: 0.4; }
+  .map path.used { fill: var(--accent); stroke: var(--card); stroke-width: 0.4; }
+  ul.countries { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.countries li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  ul.countries li:last-child { border-bottom: 0; }
+  ul.countries li span { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .listed { margin-top: 24px; }
+  .listed h3 { font-size: 17px; margin: 0 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+  .chip small { color: var(--ink-soft); }
+  .fine { color: var(--ink-soft); font-size: 13px; margin: 16px 0 0; }
+
   footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
 </style>
@@ -139,6 +161,7 @@
     <nav>
       <a class="opt" href="#features">Features</a>
       <a class="opt" href="#gallery">Screenshots</a>
+      <a class="opt" href="#users" id="nav-users" hidden>Users</a>
       <a href="#start">Get started</a>
       <a href="#guides">Guides</a>
       <a href="#license">Licence</a>
@@ -153,14 +176,15 @@
       <h1>EBSD orientation and microstructure analysis</h1>
       <p class="lead">Load EBSD scans, clean them up, and produce maps, pole figures, ODFs and grain statistics ready for papers and theses.</p>
       <div class="cta">
-        <a class="btn" href="https://github.com/AbhinavArya1990/orientex/releases/download/v1.0.0/OrienteX-Setup-1.0.0.exe">
+        <a class="btn" href="https://github.com/AbhinavArya1990/orientex/releases/download/v1.1.0/OrienteX-Setup-1.1.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
           Download for Windows
         </a>
-        <span class="meta">Version 1.0.0 · Windows 10/11, 64-bit · 65 MB · <a href="https://github.com/AbhinavArya1990/orientex/releases">all releases</a></span>
+        <span class="meta">Version 1.1.0 · Windows 10/11, 64-bit · 66 MB · <a href="https://github.com/AbhinavArya1990/orientex/releases/tag/v1.1.0">what’s new</a> · <a href="https://github.com/AbhinavArya1990/orientex/releases">all releases</a></span>
       </div>
       <div><span class="badge">Free for non-commercial academic and research use</span></div>
       <p class="downloads" id="dl-count" hidden></p>
+      <p class="downloads" id="dl-inst" hidden></p>
       <div class="shot"><img src="assets/app-ipf-map.jpg" alt="OrienteX main window showing an IPF-Z orientation map of a two-phase scan with grain boundaries, project tree and colour legend" width="1600" height="938"></div>
     </div>
   </div>
@@ -174,6 +198,8 @@
         <div class="card"><h3>Orientation maps</h3><p>IPF-X/Y/Z, phase and IQ maps with grain, low-angle and CSL boundary overlays and scale bars.</p></div>
         <div class="card"><h3>Local misorientation</h3><p>KAM, GOS and GND density maps, with distribution charts and mean values.</p></div>
         <div class="card"><h3>Texture</h3><p>Pole figures, inverse pole figures and ODF sections with contours, ready to save at 600 dpi or as PDF/SVG.</p></div>
+        <div class="card"><h3>Twins and recrystallisation</h3><p>Twin boundaries and twin-related domains for cubic (Σ3, Σ9, Σ27) and hexagonal twins, recrystallised fraction, and texture component maps including fibres.</p></div>
+        <div class="card"><h3>Partitions</h3><p>Split a scan into subsets by quality, orientation or grain properties and compare their grain size, GOS, KAM and misorientation in one chart.</p></div>
         <div class="card"><h3>Grain statistics</h3><p>Grain size (equivalent circle, linear intercept), misorientation, GBCD, Schmid and Taylor factors, per phase.</p></div>
         <div class="card"><h3>Data cleanup</h3><p>Quality thresholds, spike removal, neighbour orientation correlation, grain dilation and edge-preserving smoothing, with undo.</p></div>
         <div class="card"><h3>Cubic and hexagonal phases</h3><p>Crystal symmetry is read from the file for each phase, so multiphase scans such as α+β titanium are handled correctly.</p></div>
@@ -196,7 +222,28 @@
     </div>
   </section>
 
-  <section id="start" class="soft">
+  <section id="users" class="soft" hidden>
+    <div class="wrap">
+      <h2>Used around the world</h2>
+      <p class="sub">Institutions where OrienteX has been registered.</p>
+      <div class="stats">
+        <div class="stat"><b id="u-inst"></b><span>institutions</span></div>
+        <div class="stat"><b id="u-ctry"></b><span>countries</span></div>
+        <div class="stat"><b id="u-users"></b><span>registered users</span></div>
+      </div>
+      <div class="users-grid">
+        <div class="map" id="u-map" aria-label="World map of countries with OrienteX users"></div>
+        <ul class="countries" id="u-list"></ul>
+      </div>
+      <div class="listed" id="u-listed" hidden>
+        <h3>Some of the institutions using OrienteX</h3>
+        <div class="chips" id="u-chips"></div>
+      </div>
+      <p class="fine">Counts come from registrations and are updated from time to time (last update <span id="u-date"></span>). No personal details are shown. To have your institution removed, <a href="mailto:abhinav.arya74@gmail.com">email us</a>.</p>
+    </div>
+  </section>
+
+  <section id="start">
     <div class="wrap">
       <h2>Get started</h2>
       <p class="sub">Installation takes about a minute and needs no administrator rights.</p>
@@ -205,6 +252,7 @@
         <li><strong>Use OrienteX free for 14 days</strong> without registering.</li>
         <li><strong>Register once</strong> (free) to keep using it: name, email and institution. This needs an internet connection only at the moment of registering; afterwards OrienteX works offline.</li>
         <li><strong>Open a scan</strong> with <em>File → Open</em>, then choose maps from the toolbar and charts from <em>Process</em>. The <a href="#guides">Quick Start Guide</a> walks through each step.</li>
+        <li><strong>Stay up to date:</strong> from version 1.1.0, OrienteX tells you when a new version is out and installs it with one click. Already on 1.0.0? Download 1.1.0 above and install it over your copy; your registration is kept.</li>
       </ol>
       <div class="note">
         <strong>System requirements</strong>
@@ -253,7 +301,7 @@
         </div>
         <div class="card">
           <h3>What registration collects</h3>
-          <p>Only your name, email, institution, OrienteX version, Windows version, the time, and a random install ID. No analysis data and no computer name. Details are stored in Google Firebase for the developer, never sold, and deleted on request.</p>
+          <p>Only your name, email, institution, OrienteX version, Windows version, the time, and a random install ID. No analysis data and no computer name. Details are stored in Google Firebase for the developer, never sold, and deleted on request. This site shows total numbers of users, institutions and countries, and the names of institutions where OrienteX is registered, never your name or email. To have your institution removed from the list, email the contact below. Feedback sent from <em>Help → Send feedback</em> includes only your message, the name and email you choose to give, and the same version details.</p>
         </div>
       </div>
     </div>
@@ -262,8 +310,8 @@
   <section id="verify">
     <div class="wrap">
       <h2>Verify your download</h2>
-      <p class="sub">Optional: check that the installer was not altered. In PowerShell, run <code>Get-FileHash OrienteX-Setup-1.0.0.exe</code> and compare with:</p>
-      <pre class="hash">SHA-256  92E5FF21BB7CF0F0DDA5BDCF770282912EA8C7557F969C4E47B30DE39CC36DCD</pre>
+      <p class="sub">Optional: check that the installer was not altered. In PowerShell, run <code>Get-FileHash OrienteX-Setup-1.1.0.exe</code> and compare with:</p>
+      <pre class="hash">SHA-256  E3DEC38706E97D878A02B0958EFCE21AFF792DCF59BD2EEAA6C0A34712150688</pre>
     </div>
   </section>
 </main>
@@ -298,6 +346,78 @@
       }
     })
     .catch(function () {});
+})();
+
+// "Used around the world": aggregate numbers from institutions.json, written by
+// tools/export_institutions.py in the OrienteX source repository. No personal data.
+(function () {
+  var sec = document.getElementById("users");
+  if (!sec || !window.fetch) return;
+  function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function load(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+  fetch("institutions.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      if (!d.institutions) return;
+      var fmt = function (n) { return n.toLocaleString("en-IN"); };
+      document.getElementById("u-inst").textContent = fmt(d.institutions);
+      document.getElementById("u-ctry").textContent = fmt(d.countries);
+      document.getElementById("u-users").textContent = fmt(d.users);
+      document.getElementById("u-date").textContent =
+        new Date(d.updated + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("u-list").innerHTML = d.by_country.map(function (c) {
+        return "<li>" + esc(c.country) + "<span>" + c.institutions + (c.institutions === 1 ? " institution" : " institutions") + "</span></li>";
+      }).join("");
+      if (d.listed && d.listed.length) {
+        document.getElementById("u-chips").innerHTML = d.listed.map(function (i) {
+          var where = [i.city, i.country].filter(Boolean).join(", ");
+          return '<span class="chip">' + esc(i.name) + (where ? " <small>" + esc(where) + "</small>" : "") + "</span>";
+        }).join("");
+        document.getElementById("u-listed").hidden = false;
+      }
+      sec.hidden = false;
+      document.getElementById("nav-users").hidden = false;
+      var hero = document.getElementById("dl-inst");
+      if (hero) { hero.innerHTML = "Used at <strong>" + fmt(d.institutions) + "</strong> institutions in <strong>" + fmt(d.countries) + "</strong> countries"; hero.hidden = false; }
+      return drawMap(d);
+    })
+    .catch(function () {});
+
+  function drawMap(d) {
+    var cdn = "https://cdn.jsdelivr.net/npm/";
+    return load(cdn + "d3-array@3.2.4/dist/d3-array.min.js")
+      .then(function () { return load(cdn + "d3-geo@3.1.1/dist/d3-geo.min.js"); })
+      // Natural Earth, India point of view: India's borders as India officially shows them
+      // (built by tools/build_world_map.py in the OrienteX source repository).
+      .then(function () { return fetch("assets/world-india.json"); })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (world) {
+        var used = {}, max = 1;
+        d.by_country.forEach(function (c) { used[c.id] = c; if (c.institutions > max) max = c.institutions; });
+        var land = world.features;
+        var W = 960, H = 470;
+        var proj = d3.geoNaturalEarth1().fitSize([W, H], { type: "FeatureCollection", features: land });
+        var path = d3.geoPath(proj);
+        var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img"><title>Countries with OrienteX users</title>';
+        land.forEach(function (f) {
+          var c = used[f.id];
+          if (c) {
+            var op = (0.45 + 0.55 * Math.sqrt(c.institutions / max)).toFixed(2);
+            svg += '<path class="used" style="fill-opacity:' + op + '" d="' + path(f) + '"><title>' +
+                   esc(c.country) + ": " + c.institutions + (c.institutions === 1 ? " institution" : " institutions") + "</title></path>";
+          } else {
+            svg += '<path class="land" d="' + path(f) + '"></path>';
+          }
+        });
+        document.getElementById("u-map").innerHTML = svg + "</svg>";
+      })
+      .catch(function () { document.getElementById("u-map").hidden = true; });
+  }
 })();
 </script>
 
